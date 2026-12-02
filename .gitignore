@@ -1,0 +1,4 @@
+.env
+cap_prjenv/
+.dsaenv/
+_pycache_/
