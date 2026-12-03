@@ -1,4 +1,10 @@
 .env
-cap_prjenv/
+__pycache__/
+*.pyc
+.venv/
 .dsaenv/
-_pycache_/
+logs/*
+!logs/.gitkeep
+dbt_project/retail_dw/target/
+dbt_project/retail_dw/logs/
+dbt_project/retail_dw/dbt_packages/

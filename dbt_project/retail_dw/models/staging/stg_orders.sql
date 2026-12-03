@@ -3,7 +3,10 @@ SELECT
     customer_id,
     shipping_address_id,
     order_date,
-    LOWER(TRIM(status)) AS order_status,
+    CASE
+        WHEN LOWER(TRIM(status)) = 'complete' THEN 'completed'
+        ELSE LOWER(TRIM(status))
+    END AS order_status,
     total_amount,
     created_at,
     updated_at

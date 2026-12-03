@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Cleaned and deduplicated customer dimension table."
+    columns:
+      - name: customer_sk
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: "Product dimension denormalized with category attributes."
+    columns:
+      - name: product_sk
+        tests:
+          - unique
+          - not_null
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_addresses
+    description: "Shipping address dimension enriched with Nigerian geopolitical zones."
+    columns:
+      - name: address_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Calendar date dimension from 2020 to 2030."
+    columns:
+      - name: date_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_order_items
+    description: "Fact table at the order line-item grain."
+    columns:
+      - name: order_item_sk
+        tests:
+          - unique
+          - not_null
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_sk
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_sk
+      - name: product_sk
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_sk
+      - name: order_date_sk
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_sk
+      - name: order_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'refunded', 'returned', 'completed', 'confirmed']
+
+  - name: fact_payments
+    description: "Fact table capturing all payment attempts per order."
+    columns:
+      - name: payment_sk
+        tests:
+          - unique
+          - not_null
+      - name: payment_id
+        tests:
+          - unique
+          - not_null
+      - name: payment_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['successful', 'failed', 'pending', 'refunded']

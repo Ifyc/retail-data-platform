@@ -26,8 +26,10 @@ SELECT
 FROM {{ ref('stg_order_items') }} oi
 INNER JOIN {{ ref('stg_orders') }} o
     ON oi.order_id = o.order_id
+LEFT JOIN {{ ref('stg_customers') }} sc
+    ON o.customer_id = sc.customer_id
 LEFT JOIN {{ ref('dim_customers') }} dc
-    ON o.customer_id = dc.customer_id
+    ON sc.canonical_customer_id = dc.customer_id
 LEFT JOIN {{ ref('dim_products') }} dp
     ON oi.product_id = dp.product_id
 LEFT JOIN {{ ref('dim_addresses') }} da

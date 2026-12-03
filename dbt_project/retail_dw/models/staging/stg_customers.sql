@@ -1,4 +1,4 @@
-WITH cleaned AS (
+WITH standardized AS (
     SELECT
         customer_id,
         INITCAP(TRIM(first_name)) AS first_name,
@@ -8,15 +8,17 @@ WITH cleaned AS (
         signup_date,
         is_active,
         created_at,
-        updated_at,
-        ROW_NUMBER() OVER (
-            PARTITION BY NULLIF(LOWER(TRIM(email)), '')
-            ORDER BY updated_at DESC, customer_id DESC
-        ) AS rn
+        updated_at
     FROM {{ source('raw_shop', 'customers') }}
 )
 SELECT
     customer_id,
+    CASE
+        WHEN email IS NOT NULL THEN FIRST_VALUE(customer_id) OVER (
+            PARTITION BY email ORDER BY updated_at DESC, customer_id DESC
+        )
+        ELSE customer_id
+    END AS canonical_customer_id,
     first_name,
     last_name,
     TRIM(CONCAT(first_name, ' ', last_name)) AS full_name,
@@ -26,5 +28,4 @@ SELECT
     is_active,
     created_at,
     updated_at
-FROM cleaned
-WHERE email IS NULL OR rn = 1
+FROM standardized
