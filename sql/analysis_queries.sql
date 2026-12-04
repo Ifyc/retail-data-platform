@@ -25,7 +25,8 @@ SELECT
     ) AS mom_growth_pct
 FROM monthly_revenue
 ORDER BY year, month;
--- Interpretation: [Add 1-line summary after running in pgAdmin]
+-- Interpretation:Monthly revenue rose steadily from 319,675.00 to a peak of 9,687,555.00 (with the largest Month-over-Month Growth Percentage jump of +1,022.51% in Month 2), before its falling -97.67% in the final incomplete month.
+
 
 
 -- ============================================================================
@@ -53,7 +54,8 @@ SELECT
 FROM product_category_revenue
 WHERE category_rank <= 5
 ORDER BY category_name, category_rank;
--- Interpretation: [Add 1-line summary after running in pgAdmin]
+-- Interpretation: Electronics leads all categories in top-product revenue, anchored by Smart Watch at 4,784,500.00, followed by Blender (3,488,800.00) in Home & Kitchen and Canvas Sneakers (2,628,150.00) in Fashion.
+
 
 
 -- ============================================================================
@@ -85,7 +87,8 @@ SELECT
     END AS customer_tier
 FROM customer_ltv
 ORDER BY lifetime_value DESC;
--- Interpretation: [Add 1-line summary after running in pgAdmin]
+-- Interpretation:Active buyers are segmented evenly across Gold, Silver, and Bronze tiers using NTILE(3), led by top Gold customer Halima Salami with a lifetime value of 691425.00 across 10 orders.
+
 
 
 -- ============================================================================
@@ -102,7 +105,8 @@ SELECT
 FROM analytics.fact_payments
 GROUP BY payment_method
 ORDER BY success_rate_pct DESC;
--- Interpretation: [Add 1-line summary after running in pgAdmin]
+-- Interpretation:Across all five payment methods, payment on delivery achieved the highest reliability with a 79.55% success rate.
+
 
 
 -- ============================================================================
@@ -130,4 +134,4 @@ SELECT
 FROM customer_orders
 GROUP BY year, month, month_name
 ORDER BY year, month;
--- Interpretation: [Add 1-line summary after running in pgAdmin]
+-- Interpretation:Early months were led by new customer acquisition (peaking at 54 new buyers in February), until returning customers overtook new buyers in April (39 vs. 36) and peaked at 100 returning buyers in October, demonstrating strong repeat retention.
