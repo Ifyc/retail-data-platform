@@ -8,3 +8,5 @@ logs/*
 dbt_project/retail_dw/target/
 dbt_project/retail_dw/logs/
 dbt_project/retail_dw/dbt_packages/
+
+dbt_project/logs/
