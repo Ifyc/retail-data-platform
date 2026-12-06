@@ -1,10 +1,8 @@
 # Online Retail Data Platform (End-to-End ELT Pipeline)
 
-This is an end-to-end data engineering capstone project that extracts transactional retail data from a read-only PostgreSQL database (Supabase), loads it incrementally into a local PostgreSQL data warehouse (`retail_dw`), then transforms it into a tested Star Schema using **dbt**, and answers core business intelligence questions.
+This is an end-to-end data engineering capstone project. It extracts transactional retail data from a read-only PostgreSQL database (Supabase), loads it incrementally into a local PostgreSQL data warehouse (`retail_dw`), then transforms it into a tested Star Schema using **dbt**, and then it answers core business intelligence questions.
 
----
-
-## Architecture Overview
+## The Architecture Overview Of The captone project
 
 ```text
 Source DB (Supabase PostgreSQL, schema: shop)  [Read-Only]
@@ -15,15 +13,13 @@ Warehouse: staging schema (Raw tables + etl_watermarks)
        │
        │  dbt Transformations (Staging Views -> Star Schema Marts + 28 Tests)
        ▼
-Warehouse: analytics schema (4 Dimensions + 2 Fact Tables)
+Warehouse: analytics schema (Galaxy star schema :4 Dimensions + 2 Fact Tables)
        │
        ▼
 SQL Business Analysis (5 Analytical Queries)
 ```
 
----
-
-## Warehouse Data Model (Star Schema)
+## The warehouse Data Model (Star Schema)
 
 ```mermaid
 erDiagram
@@ -109,7 +105,7 @@ erDiagram
     }
 ```
 
-### Modeling Decisions & Grain
+### The modeling Decisions & Grain
 * **Fact Grain:** One row in `fact_order_items` represents **a single line item within a customer order** (`order_item_id`), while one row in `fact_payments` represents **a single payment attempt** (`payment_id`).
 * **Design Decisions:**
   1. Product categories were denormalized directly into `dim_products` to avoid snowflaking and simplify analytical queries.
@@ -117,7 +113,7 @@ erDiagram
 
 ---
 
-## Ingestion Approach & Reliability (Python)
+## The Ingestion Approach & Reliability (Python)
 * **Why Python:** Chosen for fine-grained control over chunked streaming (`chunksize=10000` on `order_items`), custom retry logic, transactional watermarks, and structured logging.
 * **Incremental Loading & Idempotency:** Lookup tables perform full refreshes, while large transactional tables (`orders`, `order_items`, `payments`) extract only records with `updated_at` greater than the stored watermark in `staging.etl_watermarks` and upsert using `INSERT ... ON CONFLICT DO UPDATE`.
 * **Failure Handling & Recovery:** Database connections use a `@with_retry` decorator (3 attempts with wait backoff) and log all run metrics and errors to `logs/pipeline.log`. Because watermarks commit inside the same transaction as the data load, failed runs never advance the watermark and recover automatically on the next run without duplicates.
