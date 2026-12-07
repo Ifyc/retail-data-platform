@@ -113,10 +113,11 @@ erDiagram
 
 ---
 
-## The Ingestion Approach & Reliability (Python)
-* **Why Python:** Chosen for fine-grained control over chunked streaming (`chunksize=10000` on `order_items`), custom retry logic, transactional watermarks, and structured logging.
-* **Incremental Loading & Idempotency:** Lookup tables perform full refreshes, while large transactional tables (`orders`, `order_items`, `payments`) extract only records with `updated_at` greater than the stored watermark in `staging.etl_watermarks` and upsert using `INSERT ... ON CONFLICT DO UPDATE`.
-* **Failure Handling & Recovery:** Database connections use a `@with_retry` decorator (3 attempts with wait backoff) and log all run metrics and errors to `logs/pipeline.log`. Because watermarks commit inside the same transaction as the data load, failed runs never advance the watermark and recover automatically on the next run without duplicates.
+## Ingestion Approach & Reliability (Python)
+
+* **Why I Chose Python:** I built the ingestion pipeline in Python so I could have full control over reading large tables in chunks (`chunksize=10000` for `order_items`), handling retries, tracking watermarks, and logging each run cleanly.
+* **Incremental Loading & Idempotency:** For smaller lookup tables, my pipeline runs a full refresh. For larger transactional tables (`orders`, `order_items`, and `payments`), it checks `staging.etl_watermarks` to pull only rows where `updated_at` is newer than the last run, then upserts them using `INSERT ... ON CONFLICT DO UPDATE` so re-running the script never creates duplicates.
+* **Failure Handling & Recovery:** I wrapped database connections in a `@with_retry` decorator (up to 3 attempts with a short wait between retries) and configured structured logging to save every run status and error to `logs/pipeline.log`. Because each watermark updates inside the same database transaction as the data load, a failed run leaves the watermark untouched and picks up right where it left off on the next run.
 
 ---
 
