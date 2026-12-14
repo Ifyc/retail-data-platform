@@ -110,6 +110,11 @@ erDiagram
 * **Design Decisions:**
   1. Product categories were denormalized directly into `dim_products` to avoid snowflaking and simplify analytical queries.
   2. Duplicate customer emails in the source system are resolved to a canonical `customer_sk` in `stg_customers` and `dim_customers` so historical orders never become orphaned.
+---
+
+## dbt Data Lineage Graph
+
+![dbt Lineage Graph](docs/lineage_graph.png)
 
 ---
 
