@@ -157,3 +157,15 @@ dbt docs generate
 
 ### 5. Run Business Intelligence Queries
 Execute `sql/analysis_queries.sql` against the `analytics` schema in `retail_dw` to view answers to all 5 business questions.
+
+---
+
+## Key Business Intelligence Insights (`sql/analysis_queries.sql`)
+
+| # | Business Question | Key Finding |
+| :--- | :--- | :--- |
+| **1** | **Monthly Revenue & MoM Growth** | Monthly revenue grew steadily from **₦319,675.00** to a peak of **₦9,687,555.00** (with a **+1,022.51%** jump after the initial launch month), before tapering in the final partial month. |
+| **2** | **Top 5 Products per Category** | **Electronics** leads all categories in top-product sales, anchored by **Smart Watch** (**₦4,784,500.00**), followed by **Blender** in Home & Kitchen (**₦3,488,800.00**) and **Canvas Sneakers** in Fashion (**₦2,628,150.00**). |
+| **3** | **Customer Lifetime Value & Tiers** | Active buyers are segmented evenly into **Gold**, **Silver**, and **Bronze** tiers via `NTILE(3)`, with Gold-tier repeat buyers driving the majority of store revenue. |
+| **4** | **Payment Success Rate by Method** | Across all five payment methods, **Payment on Delivery** achieved the highest reliability with a **79.55%** success rate. |
+| **5** | **New vs. Returning Customers** | Early months were driven by new customer acquisition (peaking at **54 new buyers** in February), until **returning customers overtook new buyers in April** (`39` vs. `36`) and peaked at **100 returning buyers** in October. |
